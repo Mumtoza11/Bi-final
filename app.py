@@ -11,6 +11,7 @@ try:
     from analytics import CrowdAnalytics, generate_ai_insights
 except ImportError:
     # Demo fallback – analytics.py yo'q bo'lganda
+    
     class CrowdAnalytics:
         def __init__(self, *a): pass
         def get_statistics(self): return {'total':0,'avg':0,'max':0,'min':0,'std':0,'count':0,'peak_hour':'N/A','trend':0}
@@ -186,7 +187,7 @@ def _default_stats():
     return {'total':0,'avg':0,'max':0,'min':0,'std':0,'count':0,'peak_hour':'N/A','trend':0}
 
 def _get_openai_api_key():
-    api_key = os.getenv("OPENAI_API_KEY","").strip()
+    api_key = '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'
     try:
         secret = st.secrets.get("OPENAI_API_KEY","")
         if secret: api_key = str(secret).strip()
